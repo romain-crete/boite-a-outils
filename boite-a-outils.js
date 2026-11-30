@@ -9,7 +9,7 @@ const VERSION = "1.0";
 const AUTEUR = "Romain";
 const ANNEE = 2026;
 
-let nombreFonctions = 18;
+let nombreFonctions = 20;
 
 console.log(`
 ╔══════════════════════════════════════════╗
@@ -32,7 +32,7 @@ const base = 2;
 const exposant = 10;
 const nombre = 8;
 const n = 30;
-const age = 18;
+const age = 18;4
 const motDePasse = "password";
 const celsius = 35;
 const tableauA = [15, 12, 18, 9, 14];
@@ -43,6 +43,7 @@ const tableauE = [7, 14, 21, 28];
 const tableauteste = tableauA; //ou autre tableau
 const obj1 = { couleur: "rouge", marque: "renault", annee: 1956 };
 const obj2 = { Nom: "Jean", Age: 50, membre: true };
+const note = 17;
 
 // ============================================
 // FONCTIONS — CALCUL (Fiche 3)
@@ -292,82 +293,112 @@ function aide() {
 ║   • afficherContact(contact)
 ║   • fusionnerObjets(obj1, obj2)
 ║
+║  🔀 SWITCH & BOUCLES AVANCÉES (Fiche 1)
+║   • convertirNote(note)
+║   • lancerMenu()
+║
 ╚══════════════════════════════════════════╝
 `);
 }
 
-// ------------Test Fonctions-------
+// ============================================
+// FONCTIONS — COMPLEMENTS SYNTAXE (Fiche 1)
+// ============================================
 
-aide();
+/**
+ * Convertit une note numerique (0-20) en appreciation lettre
+ * @param {number} note — Note entre 0 et 20
+ * @return {string} Appreciation au format "Lettre - Texte"
+ */
 
-console.log("--- Tests fonctions---");
+function convertirNote(note) {
+  let appreciation = "";
+  switch (true) {
+    case (note < 0 || note > 20):
+      appreciation ="Note invalide (doit etre entre 0 et 20)";
+      break;
 
-// Convertit des degrés Celsius en Fahrenheit
-let temperatureFahrenheit = convertirCelsiusEnFahrenheit(celsius);
-console.log("Température en °F = " + temperatureFahrenheit);
+    case (note >= 16 && note <= 20):
+      appreciation = "A - Excellent";
+      break;
 
-// Calcule un pourcentage : (valeur / total) * 100
-let pourcentage = calculerPourcentage(valeur, total);
-console.log(`${valeur}% de ${total} = ${pourcentage}`);
+    case (note >= 14 ):
+      appreciation = " B - très bien";
+      break;
 
-// Calcule l'IMC (Indice de Masse Corporelle)
-let IMC = calculerIMC(poids, taille);
-let plageNormal = IMC >= 18.5 && IMC <= 25;
-console.log(
-  `Votre IMC est de ${IMC} . Etes vous dans la plage normale ? => ${plageNormal} `,
-);
+    case (note >= 12 ):
+      appreciation = " C - bien";
+      break;
 
-// Vérifie si un nombre est pair ou impair
-console.log("Le nombre est : " + verifierParite(nombre));
+    case (note >= 10 ):
+      appreciation = "D - Passable";
+      break
 
-// Catégorise un âge en tranche de vie
-console.log(
-  "Cette personne est classée dans la catégorie : " + categoriserAge(age),
-);
+    case (note >= 0 ):
+      appreciation = "F -Insuffisant";
+      break;
 
-// Évalue la force d'un mot de passe selon sa longueur
-console.log("La longueur de votre mot de passe est : " + forceMdp(motDePasse));
+    default:
+      appreciation ="Note invalide (doit etre entre 0 et 20)";
+  }
+  return `Votre note est de ${note} : ${appreciation} !`
+}
 
-// Affiche la table de multiplication d'un nombre
-let table = genererTableMultiplication(nombre);
-console.log(table);
+// ============================================
+// MENU INTERACTIF
+// ============================================
 
-// Compte les voyelles dans un mot
-console.log("Nombre de voyelles dans votre mot : " + compterVoyelles(mot));
+/**
+ * Lance le menu interactif de la boite a outils
+ * Utilise do...while pour boucler et switch pour les choix
+ */
 
-// Affiche un motif d'étoiles en triangle
-motifEtoiles(lignes);
+function lancerMenu() {
+let choix;
+do {
+  console.log("\n=== MA BOITE A OUTILS v2 ===");
+    console.log("1. Calculer une moyenne");
+    console.log("2. Trouver le maximum d'un tableau");
+    console.log("3. Trouver le minimum d'un tableau");
+    console.log("4. Convertir une note en appreciation");
+    console.log("5. Tester si un nombre est pair");
+    console.log("0. Quitter");
+    console.log("============================");
 
-// Affiche le FizzBuzz de 1 à n
-jouerFizzBuzz(n);
+    choix = Number(prompt("Votre choix de fonction à tester :"));
 
-// Calcule la puissance d'un nombre sans utiliser **
-let resultat = puissance(base, exposant);
-console.log(`Le résultat de ${base} puissance ${exposant} est : ${resultat}`);
-
-// Calcule la moyenne d'un tableau de notes
-const moyenneNotes = calculerMoyenne(tableauteste);
+  switch (choix) {
+    case 1 :
+     const moyenneNotes = calculerMoyenne(tableauteste);
 console.log(`La moyenne de l'élève est : ${moyenneNotes}`);
 
-// Trouve la valeur maximale d'un tableau
-let nbreMaximum = trouverMaximum(tableauteste);
+      break
+      case 2 :
+     let nbreMaximum = trouverMaximum(tableauteste);
 console.log(`Le nbre maximum est : ${nbreMaximum}`);
-
-// Trouve la valeur minimale d'un tableau
-let nbreMinimum = trouverMinimum(tableauteste);
+        break
+        case 3:
+      let nbreMinimum = trouverMinimum(tableauteste);
 console.log(`Le nbre minimum est : ${nbreMinimum}`);
 
-// Filtre les nombres pairs d'un tableau
-let nombrePairFiltre = filtrerNombrePairs(tableauteste);
+        break
+        case 4 :
+       let convertion =convertirNote(note);
+console.log(convertion)
+          break
+          case 5 :
+            let nombrePairFiltre = filtrerNombrePairs(tableauteste);
 console.log(`Les nbres pairs du tableau sont : ${nombrePairFiltre}`);
+break
+default :
+console.log("Choix invalide, veuillez reessayer.");
+  }
+}while (choix !== 0)
+}
 
-// Crée un objet contact à partir des informations fournies
-let contact = creerContact("John Doe", "John-Doe@mail.fr", "07 00 00 00 00");
-console.log(contact);
 
-// Affiche les propriétés d'un contact formatées dans la console
-afficherContact(contact);
+// ------------Test Fonctions-------
 
-// Fusionne deux objets en un seul (copie les propriétés avec for...in)
-let objetFusionne = fusionnerObjets(obj1, obj2);
-console.log(objetFusionne);
+// === Lancer le menu ===
+// Decommentez la ligne suivante pour tester :
+// lancerMenu();

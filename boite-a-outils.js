@@ -9,7 +9,7 @@ const VERSION = "1.0";
 const AUTEUR = "Romain";
 const ANNEE = 2026;
 
-let nombreFonctions = 20;
+let nombreFonctions = 25;
 
 console.log(`
 ╔══════════════════════════════════════════╗
@@ -31,10 +31,11 @@ const lignes = 5;
 const base = 2;
 const exposant = 10;
 const nombre = 8;
-const n = 30;
-const age = 18;4
+const n = 7;
+const age = 18;
 const motDePasse = "password";
 const celsius = 35;
+const fahrenheit = 95;
 const tableauA = [15, 12, 18, 9, 14];
 const tableauB = [20, 20, 20];
 const tableauC = [3, 7, 2, 9, 1];
@@ -43,39 +44,41 @@ const tableauE = [7, 14, 21, 28];
 const tableauteste = tableauA; //ou autre tableau
 const obj1 = { couleur: "rouge", marque: "renault", annee: 1956 };
 const obj2 = { Nom: "Jean", Age: 50, membre: true };
+const contact = creerContact("John Doe", "John-Doe@mail.fr", "07 00 00 00 00");
 const note = 17;
+const prenom = "John";
 
 // ============================================
 // FONCTIONS — CALCUL (Fiche 3)
 // ============================================
 
 // Convertit des degrés Celsius en Fahrenheit
-function convertirCelsiusEnFahrenheit(celsius) {
-  return (celsius * 9) / 5 + 32;
-}
+const convertirCelsiusEnFahrenheit = (celsius) => (celsius * 9) / 5 + 32;
+
+// Convertit des degrés Fahrenheit en Celsius
+const convertirfahrenheitEnCelsius = (fahrenheit) =>
+  ((fahrenheit - 32) * 5) / 9;
 
 // Calcule un pourcentage : (valeur / total) * 100
-function calculerPourcentage(valeur, total) {
-  return (valeur / total) * 100;
-}
+const calculerPourcentage = (valeur, total) => (valeur / total) * 100;
 
 // Calcule l'IMC (Indice de Masse Corporelle)
-function calculerIMC(poids, taille) {
-  return poids / (taille * taille);
-}
+const calculerIMC = (poids, taille) => {
+  return Math.round((poids / (taille * taille)) * 100) / 100;
+};
 
 // ============================================
 // FONCTIONS — CONDITIONS
 // ============================================
 
-// Vérifie si un nombre est pair ou impair
-function verifierParite(nombre) {
-  let verification = nombre % 2 === 0 ? "pair" : "impair";
-  return verification;
-}
+// Renvoie la valeur absolue d'un nombre (toujours positive)
+const valeurAbsolue = (n) => (n < 0 ? -n : n);
+
+// Vérifie si un nombre est pair
+const verifierParite = (n) => n % 2 === 0;
 
 // Catégorise un âge en tranche de vie
-function categoriserAge(age) {
+const categoriserAge = (age) => {
   if (age < 12) {
     return "enfant";
   } else if (age < 18) {
@@ -85,10 +88,10 @@ function categoriserAge(age) {
   } else {
     return "senior";
   }
-}
+};
 
 // Évalue la force d'un mot de passe selon sa longueur
-function forceMdp(motDePasse) {
+const forceMdp = (motDePasse) => {
   const longueur = motDePasse.length;
   if (longueur < 6) {
     return "faible";
@@ -97,20 +100,20 @@ function forceMdp(motDePasse) {
   } else {
     return "fort";
   }
-}
+};
 
 // ============================================
 // FONCTIONS — BOUCLE FOR
 // ============================================
 
 // Affiche la table de multiplication d'un nombre
-function genererTableMultiplication(nombre) {
+const genererTableMultiplication = (nombre) => {
   let calcul = "";
   for (let i = 1; i <= 10; i++) {
     calcul += `${nombre}x${i}=${nombre * i}\n`;
   }
   return calcul;
-}
+};
 
 // Compte les voyelles dans un mot
 function compterVoyelles(mot) {
@@ -262,31 +265,32 @@ function aide() {
 ║   ${NOM_OUTIL} v${VERSION}
 ║   ${nombreFonctions} fonctions disponibles
 ╠══════════════════════════════════════════╣
-║
-║  📐 CALCUL (Fiche 3)
-║   • celsiusVersFahrenheit(celsius)
+║ 📐 CALCUL (Fiche 3)
+║   • convertirCelsiusEnFahrenheit(celsius)
+║   • convertirfahrenheitEnCelsius(fahrenheit)
 ║   • calculerPourcentage(valeur, total)
 ║   • calculerIMC(poids, taille)
 ║
 ║  🔀 CONDITIONS (Fiche 4)
-║   • estPair(nombre)
+║   • valeurAbsolue(n)
+║   • verifierParite(nombre)
 ║   • categoriserAge(age)
 ║   • forceMdp(motDePasse)
 ║
 ║  🔁 BOUCLE FOR (Fiche 5)
-║   • tableMultiplication(nombre)
+║   • genererTableMultiplication(nombre)
 ║   • compterVoyelles(mot)
 ║   • motifEtoiles(lignes)
 ║
 ║  🔄 BOUCLE WHILE (Fiche 6)
-║   • fizzBuzz(n)
+║   • jouerFizzBuzz(n)
 ║   • puissance(base, exposant)
 ║
 ║  📋 TABLEAUX (Fiche 8)
-║   • calculerMoyenne(notes)
-║   • trouverMax(tableau)
-║   • trouverMin(tableau)
-║   • filtrerPairs(tableau)
+║   • calculerMoyenne(tableauteste)
+║   • trouverMaximum(tableauteste)
+║   • trouverMinimum(tableauteste)
+║   • filtrerNombrePairs(tableauteste)
 ║
 ║  🪪 OBJETS (Fiche 9)
 ║   • creerContact(nom, email, telephone)
@@ -296,6 +300,12 @@ function aide() {
 ║  🔀 SWITCH & BOUCLES AVANCÉES (Fiche 1)
 ║   • convertirNote(note)
 ║   • lancerMenu()
+║
+║  ⚡ FONCTIONS FLÉCHÉES
+║   • estNegatif(n)
+║   • carre(n)
+║   • cube(n)
+║   • initialiser(prenom)
 ║
 ╚══════════════════════════════════════════╝
 `);
@@ -314,35 +324,51 @@ function aide() {
 function convertirNote(note) {
   let appreciation = "";
   switch (true) {
-    case (note < 0 || note > 20):
-      appreciation ="Note invalide (doit etre entre 0 et 20)";
+    case note < 0 || note > 20:
+      appreciation = "Note invalide (doit etre entre 0 et 20)";
       break;
 
-    case (note >= 16 && note <= 20):
+    case note >= 16 && note <= 20:
       appreciation = "A - Excellent";
       break;
 
-    case (note >= 14 ):
+    case note >= 14:
       appreciation = " B - très bien";
       break;
 
-    case (note >= 12 ):
+    case note >= 12:
       appreciation = " C - bien";
       break;
 
-    case (note >= 10 ):
+    case note >= 10:
       appreciation = "D - Passable";
-      break
+      break;
 
-    case (note >= 0 ):
+    case note >= 0:
       appreciation = "F -Insuffisant";
       break;
 
     default:
-      appreciation ="Note invalide (doit etre entre 0 et 20)";
+      appreciation = "Note invalide (doit etre entre 0 et 20)";
   }
-  return `Votre note est de ${note} : ${appreciation} !`
+  return `Votre note est de ${note} : ${appreciation} !`;
 }
+
+// ============================================
+// FONCTIONS REFACTORISEES EN ARROW FUNCTIONS
+// ============================================
+
+// vérifie si le nombre est négatif
+const estNegatif = (n) => n < 0;
+
+// c le carré du nombre
+const carre = (n) => n * n;
+
+// Calcul le cube du nombre
+const cube = (n) => n * n * n;
+
+// Retourne la première lettre du mot en majuscule
+const initialiser = (prenom) => prenom[0].toUpperCase();
 
 // ============================================
 // MENU INTERACTIF
@@ -354,51 +380,193 @@ function convertirNote(note) {
  */
 
 function lancerMenu() {
-let choix;
-do {
-  console.log("\n=== MA BOITE A OUTILS v2 ===");
+  let choix;
+  do {
+    console.log("\n=== MA BOITE A OUTILS v2 ===");
     console.log("1. Calculer une moyenne");
     console.log("2. Trouver le maximum d'un tableau");
     console.log("3. Trouver le minimum d'un tableau");
     console.log("4. Convertir une note en appreciation");
     console.log("5. Tester si un nombre est pair");
+    console.log("6. Convertit des degrés Celsius en Fahrenheit");
+    console.log("7. Calcule un pourcentage ");
+    console.log("8. Calcule l'IMC (Indice de Masse Corporelle)");
+    console.log("9. Catégorise un âge en tranche de vie ");
+    console.log("10.Évalue la force d'un mot de passe selon sa longueur");
+    console.log("11.Affiche la table de multiplication d'un nombre");
+    console.log("12.Compte les voyelles dans un mot");
+    console.log("13.Affiche un motif d'étoiles en triangle");
+    console.log("14.Affiche le FizzBuzz de 1 à n");
+    console.log("15.Calcule la puissance d'un nombre sans utiliser **");
+    console.log("16.Crée un objet contact à partir des informations fournies");
+    console.log("17.Affiche les propriétés d'un contact formatées dans la console",);
+    console.log("18.Fusionne deux objets en un seul (copie les propriétés avec for...in)",);
+    console.log("19.Filtre les nombres pairs d'un tableau");
+    console.log("20.Convertit des degrés Fahrenheit en Celsius");
+    console.log("21.Vérifie si le nombre est négatif");
+    console.log("22.Calcul du carré du nombre");
+    console.log("23.Calcul du cube du nombre");
+    console.log("24.Retourne la première lettre du mot en majuscule");
     console.log("0. Quitter");
     console.log("============================");
 
     choix = Number(prompt("Votre choix de fonction à tester :"));
 
-  switch (choix) {
-    case 1 :
-     const moyenneNotes = calculerMoyenne(tableauteste);
-console.log(`La moyenne de l'élève est : ${moyenneNotes}`);
+    switch (choix) {
+      case 1:
+        // Calcule la moyenne d'un tableau de notes
+        const moyenneNotes = calculerMoyenne(tableauteste);
+        console.log(`La moyenne de l'élève est : ${moyenneNotes}`);
+        break;
 
-      break
-      case 2 :
-     let nbreMaximum = trouverMaximum(tableauteste);
-console.log(`Le nbre maximum est : ${nbreMaximum}`);
-        break
-        case 3:
-      let nbreMinimum = trouverMinimum(tableauteste);
-console.log(`Le nbre minimum est : ${nbreMinimum}`);
+      case 2:
+        // Trouve la valeur maximale d'un tableau
+        let nbreMaximum = trouverMaximum(tableauteste);
+        console.log(`Le nbre maximum est : ${nbreMaximum}`);
+        break;
 
+      case 3:
+        // Trouve la valeur minimale d'un tableau
+        let nbreMinimum = trouverMinimum(tableauteste);
+        console.log(`Le nbre minimum est : ${nbreMinimum}`);
+        break;
+
+      case 4:
+        // Donne l'appréciation d'une note
+        let convertion = convertirNote(note);
+        console.log(convertion);
+        break;
+
+      case 5:
+        // Vérifie si un nombre est pair
+        console.log(`Le nombre ${n} est il pair ? =>  ${verifierParite(n)}`);
+        break;
+
+      case 6:
+        // Convertit des degrés Celsius en Fahrenheit
+        let temperatureFahrenheit = convertirCelsiusEnFahrenheit(celsius);
+        console.log("Température en °F = " + temperatureFahrenheit);
+        break;
+
+      case 7:
+        // Calcule un pourcentage : (valeur / total) * 100
+        let pourcentage = calculerPourcentage(valeur, total);
+        console.log(`${valeur}% de ${total} = ${pourcentage}`);
+        break;
+
+      case 8:
+        // Calcule l'IMC (Indice de Masse Corporelle)
+        let IMC = calculerIMC(poids, taille);
+        let plageNormal = IMC >= 18.5 && IMC <= 25;
+        console.log(
+          `Votre IMC est de ${IMC} . Etes vous dans la plage normale ? => ${plageNormal} `,
+        );
+        break;
+
+      case 9:
+        // Catégorise un âge en tranche de vie
+        console.log(
+          "Cette personne est classée dans la catégorie : " +
+            categoriserAge(age),
+        );
+        break;
+
+      case 10:
+        // Évalue la force d'un mot de passe selon sa longueur
+        console.log(
+          "La force de votre mot de passe est : " + forceMdp(motDePasse),
+        );
+        break;
+
+      case 11:
+        // Affiche la table de multiplication d'un nombre
+        let table = genererTableMultiplication(nombre);
+        console.log(table);
+        break;
+
+      case 12:
+        // Compte les voyelles dans un mot
+        console.log(
+          "Nombre de voyelles dans votre mot : " + compterVoyelles(mot),
+        );
+        break;
+
+      case 13:
+        // Affiche un motif d'étoiles en triangle
+        motifEtoiles(lignes);
+        break;
+
+      case 14:
+        // Affiche le FizzBuzz de 1 à n
+        jouerFizzBuzz(n);
+        break;
+
+      case 15:
+        // Calcule la puissance d'un nombre sans utiliser **
+        let resultat = puissance(base, exposant);
+        console.log(
+          `Le résultat de ${base} puissance ${exposant} est : ${resultat}`,
+        );
+        break;
+
+      case 16:
+        // Crée un objet contact à partir des informations fournies
+        console.log(contact);
+        break;
+
+      case 17:
+        // Affiche les propriétés d'un contact formatées dans la console
+        afficherContact(contact);
+        break;
+
+      case 18:
+        // Fusionne deux objets en un seul (copie les propriétés avec for...in)
+        let objetFusionne = fusionnerObjets(obj1, obj2);
+        console.log(objetFusionne);
+        break;
+
+      case 19:
+        // Filtre les nombres pairs d'un tableau
+        let nombrePairFiltre = filtrerNombrePairs(tableauteste);
+        console.log(`Les nbres pairs du tableau sont : ${nombrePairFiltre}`);
+        break;
+
+      case 20:
+        // Convertit des degrés Fahrenheit en Celsius
+        let temperatureCelsius = convertirfahrenheitEnCelsius(fahrenheit);
+        console.log("Température en °C = " + temperatureCelsius);
+        break;
+
+      case 21:
+        // vérifie si le nombre est négatif
+        console.log(`le nombre ${n} est il négatif? => ${estNegatif(n)}`);
+        break;
+
+      case 22:
+        // Calcul le carré du nombre
+        console.log(`le carré de ${n} est ${carre(n)}`);
+        break;
+
+      case 23:
+        // Calcul le cube du nombre
+        console.log(`le cube de ${n} est ${cube(n)}`);
         break
-        case 4 :
-       let convertion =convertirNote(note);
-console.log(convertion)
-          break
-          case 5 :
-            let nombrePairFiltre = filtrerNombrePairs(tableauteste);
-console.log(`Les nbres pairs du tableau sont : ${nombrePairFiltre}`);
-break
-default :
-console.log("Choix invalide, veuillez reessayer.");
-  }
-}while (choix !== 0)
+
+      case 24:
+        // Retourne la première lettre du mot en majuscule
+        console.log(`La 1ere lettre de ${prenom} est ${initialiser(prenom)}`);
+        break;
+
+      default:
+        console.log("Choix invalide, veuillez reessayer.");
+    }
+  } while (choix !== 0);
 }
-
 
 // ------------Test Fonctions-------
 
 // === Lancer le menu ===
 // Decommentez la ligne suivante pour tester :
 // lancerMenu();
+
+

@@ -9,7 +9,7 @@ const VERSION = "1.0";
 const AUTEUR = "Romain";
 const ANNEE = 2026;
 
-let nombreFonctions = 25;
+let nombreFonctions = 27;
 
 console.log(`
 ╔══════════════════════════════════════════╗
@@ -41,7 +41,7 @@ const tableauB = [20, 20, 20];
 const tableauC = [3, 7, 2, 9, 1];
 const tableauD = [1, 2, 3, 4, 5, 6];
 const tableauE = [7, 14, 21, 28];
-const tableauteste = tableauA; //ou autre tableau
+const tableauteste = tableauC; //ou autre tableau
 const obj1 = { couleur: "rouge", marque: "renault", annee: 1956 };
 const obj2 = { Nom: "Jean", Age: 50, membre: true };
 const contact = creerContact("John Doe", "John-Doe@mail.fr", "07 00 00 00 00");
@@ -174,44 +174,48 @@ function puissance(base, exposant) {
 // ============================================
 
 // Calcule la moyenne d'un tableau de notes
-function calculerMoyenne(tableauteste) {
+// Choix : for...of car on n'a pas besoin de l'index, juste des valeurs
+const calculerMoyenne = (tableau) => {
   let somme = 0;
-  for (let i = 0; i < tableauteste.length; i++) {
-    somme += tableauteste[i];
+  for (const element of tableau) {
+    somme += element;
   }
-  let moyenne = somme / tableauteste.length;
-  return moyenne;
-}
+  return somme / tableau.length;
+};
+
 
 // Trouve la valeur maximale d'un tableau
-function trouverMaximum(tableauteste) {
-  let maximum = tableauteste[0];
-  for (let i = 1; i < tableauteste.length; i++) {
-    if (tableauteste[i] > maximum) {
-      maximum = tableauteste[i];
+// Choix : for...of car on compare les valeurs, pas besoin de l'index
+const trouverMaximum = (tableau) => {
+  let max = tableau[0];
+  for (const element of tableau) {
+    if (element > max) {
+      max = element;
     }
   }
-  return maximum;
-}
+  return max;
+};
+
+
 
 // Trouve la valeur minimale d'un tableau
-function trouverMinimum(tableauteste) {
-  let minimum = tableauteste[0];
-  for (let i = 1; i < tableauteste.length; i++) {
-    if (tableauteste[i] < minimum) {
-      minimum = tableauteste[i];
+function trouverMinimum(tableau) {
+  let minimum = tableau[0];
+  for (let i = 1; i < tableau.length; i++) {
+    if (tableau[i] < minimum) {
+      minimum = tableau[i];
     }
   }
   return minimum;
 }
 
 // Filtre les Nombres pairs d'un tableau
-function filtrerNombrePairs(tableauteste) {
+function filtrerNombrePairs(tableau) {
   let nombresPairs = [];
 
-  for (let i = 0; i < tableauteste.length; i++) {
-    if (tableauteste[i] % 2 === 0) {
-      nombresPairs.push(tableauteste[i]);
+  for (let i = 0; i < tableau.length; i++) {
+    if (tableau[i] % 2 === 0) {
+      nombresPairs.push(tableau[i]);
     }
   }
   return nombresPairs;
@@ -307,6 +311,10 @@ function aide() {
 ║   • cube(n)
 ║   • initialiser(prenom)
 ║
+║   🔁 FOREACH & FOR...OF (Fiche 3)
+║   • afficherTableauFormate(tableau, titre)
+║   • compterOccurrences(tableau, valeur)
+║
 ╚══════════════════════════════════════════╝
 `);
 }
@@ -371,6 +379,48 @@ const cube = (n) => n * n * n;
 const initialiser = (prenom) => prenom[0].toUpperCase();
 
 // ============================================
+// FONCTIONS  AVEC forEach/for...of (Fiche 3)
+// ============================================
+
+
+//  Affiche un tableau formaté
+// Choix : forEach car on a besoin de l'index pour la numerotation
+const afficherTableauFormate = (tableau, titre) => {
+  const largeur = 22;  // Largeur interieure de la boite
+  const bordureH = "─".repeat(largeur);
+
+  // Centrer le titre
+  const espaces = largeur - titre.length;
+  const gauche = Math.floor(espaces / 2);
+  const titreCentre = " ".repeat(gauche) + titre + " ".repeat(largeur - gauche - titre.length);
+
+  console.log(`┌${bordureH}┐`);
+  console.log(`│${titreCentre}│`);
+  console.log(`├${bordureH}┤`);
+
+  // Afficher chaque element avec son numero
+  tableau.forEach((element, index) => {
+    const ligne = `${index + 1}. ${element}`;
+    console.log(`│ ${ligne.padEnd(largeur - 1)}│`);
+  });
+
+  console.log(`└${bordureH}┘`);
+  console.log(`(${tableau.length} elements)`);
+};
+
+// Compte les occurences d'une valeur dans un tableau
+// Choix : for...of car on compare chaque element a la valeur cherchee
+const compterOccurrences = (tableau, valeur) => {
+  let compteur = 0;
+  for (const element of tableau) {
+    if (element === valeur) {
+      compteur++;
+    }
+  }
+  return compteur;
+};
+
+// ============================================
 // MENU INTERACTIF
 // ============================================
 
@@ -407,6 +457,8 @@ function lancerMenu() {
     console.log("22.Calcul du carré du nombre");
     console.log("23.Calcul du cube du nombre");
     console.log("24.Retourne la première lettre du mot en majuscule");
+    console.log("25.Compte les occurences d'une valeur dans un tableau")
+    console.log("26.Affiche un tableau formaté")
     console.log("0. Quitter");
     console.log("============================");
 
@@ -550,11 +602,22 @@ function lancerMenu() {
       case 23:
         // Calcul le cube du nombre
         console.log(`le cube de ${n} est ${cube(n)}`);
-        break
+        break;
 
       case 24:
         // Retourne la première lettre du mot en majuscule
         console.log(`La 1ere lettre de ${prenom} est ${initialiser(prenom)}`);
+        break;
+
+      case 25 :
+        // Compte les occurences d'une valeur dans un tableau
+        console.log(compterOccurrences(tableauteste, valeur));
+        break;
+
+      case 26 :
+        // Affiche un tableau formaté
+        console.log("\n--- Test afficherTableauFormate ---");
+        afficherTableauFormate(["HTML", "CSS", "JavaScript"], "Mes competences");
         break;
 
       default:

@@ -5,11 +5,11 @@
 
 // === Configuration ===
 const NOM_OUTIL = "Ma Boîte à Outils JavaScript";
-const VERSION = "1.0";
+const VERSION = "2";
 const AUTEUR = "Romain";
 const ANNEE = 2026;
 
-let nombreFonctions = 27;
+let nombreFonctions = 32;
 
 console.log(`
 ╔══════════════════════════════════════════╗
@@ -41,12 +41,24 @@ const tableauB = [20, 20, 20];
 const tableauC = [3, 7, 2, 9, 1];
 const tableauD = [1, 2, 3, 4, 5, 6];
 const tableauE = [7, 14, 21, 28];
-const tableauteste = tableauC; //ou autre tableau
+const tableauF = [5, -3, 8, -1, 12, 0, -7, 3];
+const tableauteste = tableauF; //ou autre tableau
 const obj1 = { couleur: "rouge", marque: "renault", annee: 1956 };
 const obj2 = { Nom: "Jean", Age: 50, membre: true };
+// Appel avant la déclaration de creerContact
 const contact = creerContact("John Doe", "John-Doe@mail.fr", "07 00 00 00 00");
 const note = 17;
 const prenom = "John";
+const ageMinimum = 18;
+const personnes = [
+  { nom: "Dupont", prenom: "Clara", age: 25 },
+  { nom: "Martin", prenom: "Lucas", age: 17 },
+  { nom: "Durand", prenom: "Emma", age: 30 },
+  { nom: "Petit", prenom: "Leo", age: 15 },
+  { nom: "Robert", prenom: "Julie", age: 22 },
+];
+
+const prixBruts = [9.999, 45.5, 120, 3.1, 79.995];
 
 // ============================================
 // FONCTIONS — CALCUL (Fiche 3)
@@ -315,6 +327,14 @@ function aide() {
 ║   • afficherTableauFormate(tableau, titre)
 ║   • compterOccurrences(tableau, valeur)
 ║
+║    🗺️ MAP & FILTER (Fiche 4)
+║   • doublerTableau(tableau)
+║   • extraireNoms(personnes)
+║   • formaterPrix(tableau)
+║   • garderPositifs(tableau)
+║   • filtrerParCritere(personnes, ageMinimum)
+║   • nomsDesMajeurs(personnes)
+║
 ╚══════════════════════════════════════════╝
 `);
 }
@@ -324,16 +344,16 @@ function aide() {
 // ============================================
 
 /**
- * Convertit une note numerique (0-20) en appreciation lettre
+ * Convertit une note numerique (0-20) en appréciation lettre
  * @param {number} note — Note entre 0 et 20
- * @return {string} Appreciation au format "Lettre - Texte"
+ * @return {string} Appréciation au format "Lettre - Texte"
  */
 
 function convertirNote(note) {
   let appreciation = "";
   switch (true) {
     case note < 0 || note > 20:
-      appreciation = "Note invalide (doit etre entre 0 et 20)";
+      appreciation = "Note invalide (doit être entre 0 et 20)";
       break;
 
     case note >= 16 && note <= 20:
@@ -353,7 +373,7 @@ function convertirNote(note) {
       break;
 
     case note >= 0:
-      appreciation = "F -Insuffisant";
+      appreciation = "F - Insuffisant";
       break;
 
     default:
@@ -408,7 +428,7 @@ const afficherTableauFormate = (tableau, titre) => {
   console.log(`(${tableau.length} elements)`);
 };
 
-// Compte les occurences d'une valeur dans un tableau
+// Compte les occurrences d'une valeur dans un tableau
 // Choix : for...of car on compare chaque element a la valeur cherchee
 const compterOccurrences = (tableau, valeur) => {
   let compteur = 0;
@@ -419,6 +439,51 @@ const compterOccurrences = (tableau, valeur) => {
   }
   return compteur;
 };
+
+// ============================================
+// FONCTIONS — MAP & FILTER
+// ============================================
+
+// Double chaque valeur d'un tableau
+function doublerTableau(tableau) {
+  const doubler = tableau.map((element) => element * 2);
+  return doubler;
+}
+
+// Extrait les noms complets d'un tableau de personnes
+function extraireNoms(personnes) {
+  const prenomNom = personnes.map(
+    (element) => `${element.prenom} ${element.nom}`,
+  );
+  return prenomNom;
+}
+
+// Formate un tableau de prix en EUR
+function formaterPrix(tableau) {
+  const affichage = tableau.map((element) => `${element.toFixed(2)} EUR`);
+  return affichage;
+}
+
+// Garde uniquement les nombres strictement positifs
+function garderPositifs(tableau) {
+  const triPositif = tableau.filter((element) => element > 0);
+  return triPositif;
+}
+
+// Filtre les personnes selon un âge minimum
+function filtrerParCritere(personnes, ageMinimum) {
+  const triPersonneAge = personnes.filter(
+    (element) => element.age >= ageMinimum,
+  );
+  return triPersonneAge;
+}
+
+// Récupère les prénoms des personnes majeures
+function nomsDesMajeurs(personnes) {
+  const estMajeur = personnes.filter((element) => element.age >= 18);
+  const personnesMajeur = estMajeur.map((element) => element.prenom);
+  return personnesMajeur;
+}
 
 // ============================================
 // MENU INTERACTIF
@@ -436,7 +501,7 @@ function lancerMenu() {
     console.log("1. Calculer une moyenne");
     console.log("2. Trouver le maximum d'un tableau");
     console.log("3. Trouver le minimum d'un tableau");
-    console.log("4. Convertir une note en appreciation");
+    console.log("4. Convertir une note en appréciation");
     console.log("5. Tester si un nombre est pair");
     console.log("6. Convertit des degrés Celsius en Fahrenheit");
     console.log("7. Calcule un pourcentage ");
@@ -457,8 +522,14 @@ function lancerMenu() {
     console.log("22.Calcul du carré du nombre");
     console.log("23.Calcul du cube du nombre");
     console.log("24.Retourne la première lettre du mot en majuscule");
-    console.log("25.Compte les occurences d'une valeur dans un tableau")
+    console.log("25.Compte les occurrences d'une valeur dans un tableau")
     console.log("26.Affiche un tableau formaté")
+    console.log("27.Double chaque valeur d'un tableau");
+    console.log("28.Extrait les noms complets d'un tableau de personnes");
+    console.log("29.Formate un tableau de prix en EUR");
+    console.log("30.Garde uniquement les nombres strictement positifs");
+    console.log("31.Filtre les personnes selon un âge minimum");
+    console.log("32.Récupère les prénoms des personnes majeures");
     console.log("0. Quitter");
     console.log("============================");
 
@@ -485,8 +556,8 @@ function lancerMenu() {
 
       case 4:
         // Donne l'appréciation d'une note
-        let convertion = convertirNote(note);
-        console.log(convertion);
+        let conversion = convertirNote(note);
+        console.log(conversion);
         break;
 
       case 5:
@@ -610,18 +681,53 @@ function lancerMenu() {
         break;
 
       case 25 :
-        // Compte les occurences d'une valeur dans un tableau
+        // Compte les occurrences d'une valeur dans un tableau
         console.log(compterOccurrences(tableauteste, valeur));
         break;
 
       case 26 :
         // Affiche un tableau formaté
         console.log("\n--- Test afficherTableauFormate ---");
-        afficherTableauFormate(["HTML", "CSS", "JavaScript"], "Mes competences");
+        afficherTableauFormate(["HTML", "CSS", "JavaScript"], "Mes compétences");
         break;
 
+        case 27:
+        // Double chaque valeur d'un tableau
+        console.log(doublerTableau(tableauF));
+        break;
+
+      case 28:
+        // Extrait les noms complets d'un tableau de personnes
+        console.log(extraireNoms(personnes));
+        break;
+
+      case 29:
+        // Formate un tableau de prix en EUR
+        console.log(formaterPrix(prixBruts));
+        break;
+
+      case 30:
+        // Garde uniquement les nombres strictement positifs
+        console.log(garderPositifs(tableauF));
+        break;
+
+      case 31:
+        // Filtre les personnes selon un âge minimum
+        console.log(filtrerParCritere(personnes, ageMinimum));
+        break;
+
+      case 32:
+        // Récupère les prénoms des personnes majeures
+        console.log(nomsDesMajeurs(personnes));
+        break;
+
+      case 0:
+        // Arrête la boucle quand l'utilisateur saisit 0
+      console.log("Fermeture de la boîte à outils.");
+      break;
+
       default:
-        console.log("Choix invalide, veuillez reessayer.");
+        console.log("Choix invalide, veuillez réessayer.");
     }
   } while (choix !== 0);
 }

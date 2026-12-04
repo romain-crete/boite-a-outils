@@ -9,7 +9,7 @@ const VERSION = "2";
 const AUTEUR = "Romain";
 const ANNEE = 2026;
 
-let nombreFonctions = 32;
+let nombreFonctions = 38;
 
 console.log(`
 ╔══════════════════════════════════════════╗
@@ -57,8 +57,21 @@ const personnes = [
   { nom: "Petit", prenom: "Leo", age: 15 },
   { nom: "Robert", prenom: "Julie", age: 22 },
 ];
-
 const prixBruts = [9.999, 45.5, 120, 3.1, 79.995];
+const equipe = [
+  { nom: "Clara", role: "dev", experience: 3 },
+  { nom: "Lucas", role: "designer", experience: 1 },
+  { nom: "Emma", role: "dev", experience: 5 },
+  { nom: "Hugo", role: "chef", experience: 8 },
+];
+const mesNombres = [5, -3, 12, 0, -7, 8];
+const nombresPositifs = [1, 5, 12, 3, 8];
+const contacts = [
+  { nom: "Alice", email: "alice@mail.com", telephone: "0612345678" },
+  { nom: "Bob", email: "", telephone: "0698765432" },
+  { nom: "Charlie", email: "charlie@mail.com", telephone: "0611223344" },
+];
+const ordre = "croissant";
 
 // ============================================
 // FONCTIONS — CALCUL (Fiche 3)
@@ -335,6 +348,15 @@ function aide() {
 ║   • filtrerParCritere(personnes, ageMinimum)
 ║   • nomsDesMajeurs(personnes)
 ║
+║
+║   🔎 RECHERCHE, VÉRIFICATION & TRI (Fiche 5)
+║   • trouverParNom(equipe, "Emma")
+║   • trouverIndex(mesNombres, -3)
+║   • contientNegatif(mesNombres)
+║   • tousPositifs(nombresPositifs)
+║   • tousComplets(contacts)
+║   • trierNombres(mesNombres, ordre)
+║
 ╚══════════════════════════════════════════╝
 `);
 }
@@ -486,6 +508,39 @@ function nomsDesMajeurs(personnes) {
 }
 
 // ============================================
+// FONCTIONS — RECHERCHE, VERIFICATION, TRI (Fiche 5)
+// ============================================
+
+// Trouve un objet par son nom dans un tableau d'objets
+const trouverParNom = (tableau, nom) => tableau.find((t) => t.nom === nom);
+
+// Trouve l'index d'une valeur dans un tableau de nombres
+const trouverIndex = (tableau, valeur) =>
+  tableau.findIndex((v) => v === valeur);
+
+// Vérifie si un tableau contient au moins un nombre négatif
+const contientNegatif = (tableau) => tableau.some((n) => n < 0);
+
+// Vérifie si tous les nombres d'un tableau sont positifs (> 0)
+const tousPositifs = (tableau) => tableau.every((t) => t > 0);
+
+// Vérifie si tous les contacts ont les 3 propriétés remplies (non vides)
+const tousComplets = (contacts) =>
+  contacts.every(
+    (c) => c.nom != "" && c.email != "" && c.telephone != "",
+  );
+
+// Trie un tableau de nombres en croissant ou décroissant sans modifier l'original
+const trierNombres = (tableau, ordre) =>
+  [...tableau].sort((a, b) => {
+    if (ordre === "croissant") {
+      return a - b;
+    } else if (ordre === "decroissant") {
+      return b - a;
+    }
+  });
+
+// ============================================
 // MENU INTERACTIF
 // ============================================
 
@@ -530,6 +585,12 @@ function lancerMenu() {
     console.log("30.Garde uniquement les nombres strictement positifs");
     console.log("31.Filtre les personnes selon un âge minimum");
     console.log("32.Récupère les prénoms des personnes majeures");
+    console.log("33.Trouve un objet par son nom dans un tableau");
+    console.log("34.Trouve l'index d'une valeur dans un tableau");
+    console.log("35.Vérifie si un tableau contient au moins un négatif");
+    console.log("36.Vérifie si tous les nombres sont positifs (> 0)");
+    console.log("37.Vérifie si tous les contacts sont complets");
+    console.log("38.Trie un tableau de nombres (croissant / decroissant)");
     console.log("0. Quitter");
     console.log("============================");
 
@@ -720,6 +781,37 @@ function lancerMenu() {
         // Récupère les prénoms des personnes majeures
         console.log(nomsDesMajeurs(personnes));
         break;
+
+      case 33:
+        // Trouve un objet par son nom dans un tableau
+        console.log(trouverParNom(equipe, "Emma"));
+        break;
+
+      case 34:
+        // Trouve l'index d'une valeur dans un tableau
+        console.log(trouverIndex(mesNombres, -3));
+        break;
+
+      case 35:
+        // Vérifie si un tableau contient au moins un négatif
+        console.log(contientNegatif(mesNombres));
+        break;
+
+      case 36:
+        // Vérifie si tous les nombres sont positifs (> 0)
+        console.log(tousPositifs(nombresPositifs));
+        break;
+
+      case 37:
+        // Vérifie si tous les contacts sont complets
+        console.log(tousComplets(contacts));
+        break;
+
+      case 38:
+        // Trie un tableau de nombres (croissant / decroissant)
+        console.log(trierNombres(mesNombres, ordre));
+        break;
+
 
       case 0:
         // Arrête la boucle quand l'utilisateur saisit 0

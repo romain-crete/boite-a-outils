@@ -9,8 +9,7 @@ const VERSION = "2";
 const AUTEUR = "Romain";
 const ANNEE = 2026;
 
-let nombreFonctions = 38;
-
+let nombreFonctions = 42 ;
 console.log(`
 ╔══════════════════════════════════════════╗
 ║   ${NOM_OUTIL} v${VERSION}
@@ -72,6 +71,7 @@ const contacts = [
   { nom: "Charlie", email: "charlie@mail.com", telephone: "0611223344" },
 ];
 const ordre = "croissant";
+const texteTest = "  Bonjour   LE   Monde  "
 
 // ============================================
 // FONCTIONS — CALCUL (Fiche 3)
@@ -357,6 +357,13 @@ function aide() {
 ║   • tousComplets(contacts)
 ║   • trierNombres(mesNombres, ordre)
 ║
+║   🔤 MANIPULATION DE CHAINES (Fiche 6)
+║   • compterMots(texte)
+║   • capitaliserMots(texte)
+║   • inverserChaine(texte)
+║   • nettoyerTexte(texte)
+║
+║
 ╚══════════════════════════════════════════╝
 `);
 }
@@ -541,6 +548,83 @@ const trierNombres = (tableau, ordre) =>
   });
 
 // ============================================
+// FONCTIONS — MANIPULATION DE CHAINES (Fiche 6)
+// ============================================
+
+/**
+ * Compte le nombre de mots dans un texte
+ * @param {string} texte — Le texte a analyser
+ * @return {number} Le nombre de mots
+ */
+const compterMots = (texte) => {
+  const nettoye = texte.trim();
+  if (nettoye.length === 0) {
+    return 0;
+  }
+  const morceaux = nettoye.split(" ");
+  let compteur = 0;
+  for (let i = 0; i < morceaux.length; i++) {
+    if (morceaux[i] !== "") {
+      compteur++;
+    }
+  }
+  return compteur;
+};
+
+/**
+ * Met la premiere lettre de chaque mot en majuscule, le reste en minuscules
+ * @param {string} texte — Le texte a capitaliser
+ * @return {string} Le texte avec chaque mot capitalise
+ */
+const capitaliserMots = (texte) => {
+  const mots = texte.split(" ");
+  const resultat = [];
+  for (let i = 0; i < mots.length; i++) {
+    const mot = mots[i];
+    if (mot.length === 0) {
+      resultat.push(mot); // Garder les chaines vides (espaces multiples)
+    } else {
+      const premiere = mot[0].toUpperCase();
+      const reste = mot.slice(1).toLowerCase();
+      resultat.push(premiere + reste);
+    }
+  }
+  return resultat.join(" ");
+};
+
+/**
+ * Inverse l'ordre des caracteres d'une chaine
+ * @param {string} texte — La chaine a inverser
+ * @return {string} La chaine inversee
+ */
+const inverserChaine = (texte) => {
+  const caracteres = texte.split(""); // ["B", "o", "n", "j", "o", "u", "r"]
+  const inverse = [];
+  for (let i = caracteres.length - 1; i >= 0; i--) {
+    inverse.push(caracteres[i]);
+  }
+  return inverse.join(""); // "ruojnoB"
+};
+
+/**
+ * Nettoie un texte : trim, minuscules, espaces multiples → un seul espace
+ * @param {string} texte — Le texte a nettoyer
+ * @return {string} Le texte nettoye
+ */
+const nettoyerTexte = (texte) => {
+  const morceaux = texte.trim().toLowerCase().split(" ");
+  const motsFiltres = [];
+  for (let i = 0; i < morceaux.length; i++) {
+    if (morceaux[i] !== "") {
+      motsFiltres.push(morceaux[i]);
+    }
+  }
+  return motsFiltres.join(" ");
+};
+
+
+
+// ============================================
 // MENU INTERACTIF
 // ============================================
 
@@ -591,6 +675,10 @@ function lancerMenu() {
     console.log("36.Vérifie si tous les nombres sont positifs (> 0)");
     console.log("37.Vérifie si tous les contacts sont complets");
     console.log("38.Trie un tableau de nombres (croissant / decroissant)");
+    console.log("39.Compte le nombre de mots dans un texte");
+    console.log("40.Met la première lettre de chaque mot en majuscule");
+    console.log("41.Inverse l'ordre des caractères d'une chaîne");
+    console.log("42.Nettoie un texte (espaces, casse, espaces multiples)");
     console.log("0. Quitter");
     console.log("============================");
 
@@ -812,6 +900,25 @@ function lancerMenu() {
         console.log(trierNombres(mesNombres, ordre));
         break;
 
+      case 39:
+        // Compte le nombre de mots dans un texte
+        console.log(compterMots(texteTest));
+        break;
+
+      case 40:
+        // Met la première lettre de chaque mot en majuscule
+        console.log(capitaliserMots(texteTest));
+        break;
+
+      case 41:
+        // Inverse l'ordre des caractères d'une chaîne
+        console.log(inverserChaine(texteTest));
+        break;
+
+      case 42:
+        // Nettoie un texte (espaces, casse, espaces multiples)
+        console.log(nettoyerTexte(texteTest));
+        break;
 
       case 0:
         // Arrête la boucle quand l'utilisateur saisit 0

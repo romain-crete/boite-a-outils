@@ -9,7 +9,7 @@ const VERSION = "2";
 const AUTEUR = "Romain";
 const ANNEE = 2026;
 
-let nombreFonctions = 42 ;
+let nombreFonctions = 46 ;
 console.log(`
 ╔══════════════════════════════════════════╗
 ║   ${NOM_OUTIL} v${VERSION}
@@ -72,6 +72,12 @@ const contacts = [
 ];
 const ordre = "croissant";
 const texteTest = "  Bonjour   LE   Monde  "
+const carnetsContacts = [
+  { prenom: "John", nom: "Doe", telephone: "02 00 00 00 00",email: "john.doe@zmail.fr",ville: "Traverse"},
+  { prenom: "Claire",nom: "Martin",telephone: "06 01 02 03 04",email: "claire.martin@zmail.fr" ,ville: "Orleans"},
+  { prenom: "Lucas", nom: "Bernard", telephone: "07 08 09 10 11", email: "lucas.bernard@zmail.fr", ville: "Orleans"},
+];
+const villeRecherchee = "Orleans";
 
 // ============================================
 // FONCTIONS — CALCUL (Fiche 3)
@@ -363,6 +369,11 @@ function aide() {
 ║   • inverserChaine(texte)
 ║   • nettoyerTexte(texte)
 ║
+║   📒 CARNET DE CONTACTS
+║   • ajouterContactCarnet(prenom, nom, telephone, email, ville)
+║   • afficherContactsCarnet()
+║   • afficherDetailsContactCarnet(i)
+║   • compterContactsParVille(ville)
 ║
 ╚══════════════════════════════════════════╝
 `);
@@ -622,7 +633,49 @@ const nettoyerTexte = (texte) => {
   return motsFiltres.join(" ");
 };
 
+// ============================================
+// FONCTIONS — CARNET DE CONTACTS
+// ============================================
 
+// Ajoute un nouveau contact au tableau carnetsContacts
+const ajouterContactCarnet = (prenom, nom, telephone, email, ville) => {
+  carnetsContacts.push({ prenom, nom, telephone, email, ville });
+  return carnetsContacts;
+};
+
+// Affiche la liste de tous les contacts de façon formatée
+const afficherContactsCarnet = () =>
+  carnetsContacts.forEach((element) =>
+    console.log(
+      `${element.prenom} ${element.nom} - ${element.ville} - ${element.telephone}`,
+    ),
+  );
+
+// Affiche toutes les informations d'un contact selon son index
+const afficherDetailsContactCarnet = (i) => {
+  if (i < 0 || i >= carnetsContacts.length) {
+    console.log("Index invalide !");
+    return;
+  }
+  console.log(`--- Fiche contact n°${i + 1} ---`);
+  console.log(`Prenom : ${carnetsContacts[i].prenom}`);
+  console.log(`Nom : ${carnetsContacts[i].nom}`);
+  console.log(`Telephone : ${carnetsContacts[i].telephone}`);
+  console.log(`Email : ${carnetsContacts[i].email}`);
+  console.log(`Ville : ${carnetsContacts[i].ville}`);
+  console.log(`---------------------------`);
+};
+
+// Compte le nombre de contacts dans une ville donnée
+const compterContactsParVille = (ville) => {
+  let compteur = 0;
+  carnetsContacts.forEach((element) => {
+    if (element.ville === ville) {
+      compteur += 1;
+    }
+  });
+  return compteur;
+};
 
 // ============================================
 // MENU INTERACTIF
@@ -679,6 +732,10 @@ function lancerMenu() {
     console.log("40.Met la première lettre de chaque mot en majuscule");
     console.log("41.Inverse l'ordre des caractères d'une chaîne");
     console.log("42.Nettoie un texte (espaces, casse, espaces multiples)");
+    console.log("43.Ajoute un contact au carnet de contacts");
+    console.log("44.Affiche tous les contacts du carnet");
+    console.log("45.Affiche les détails d'un contact du carnet (index 0)");
+    console.log("46.Compte les contacts d'une ville donnée");
     console.log("0. Quitter");
     console.log("============================");
 
@@ -919,6 +976,34 @@ function lancerMenu() {
         // Nettoie un texte (espaces, casse, espaces multiples)
         console.log(nettoyerTexte(texteTest));
         break;
+         case 43:
+        // Ajoute un contact au carnet de contacts
+        console.log(
+          ajouterContactCarnet(
+            "Hugo",
+            "Martin",
+            "06 55 44 33 22",
+            "hugo@email.com",
+            "Bordeaux",
+          ),
+        );
+        break;
+
+      case 44:
+        // Affiche tous les contacts du carnet
+        afficherContactsCarnet();
+        break;
+
+      case 45:
+        // Affiche les détails d'un contact du carnet
+        afficherDetailsContactCarnet(0);
+        break;
+
+      case 46:
+        // Compte les contacts dans une ville donnée
+        console.log(compterContactsParVille(villeRecherchee));
+        break;
+
 
       case 0:
         // Arrête la boucle quand l'utilisateur saisit 0

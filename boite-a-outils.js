@@ -9,7 +9,7 @@ const VERSION = "2";
 const AUTEUR = "Romain";
 const ANNEE = 2026;
 
-let nombreFonctions = 46 ;
+let nombreFonctions = 51 ;
 console.log(`
 ╔══════════════════════════════════════════╗
 ║   ${NOM_OUTIL} v${VERSION}
@@ -73,9 +73,9 @@ const contacts = [
 const ordre = "croissant";
 const texteTest = "  Bonjour   LE   Monde  "
 const carnetsContacts = [
-  { prenom: "John", nom: "Doe", telephone: "02 00 00 00 00",email: "john.doe@zmail.fr",ville: "Traverse"},
-  { prenom: "Claire",nom: "Martin",telephone: "06 01 02 03 04",email: "claire.martin@zmail.fr" ,ville: "Orleans"},
-  { prenom: "Lucas", nom: "Bernard", telephone: "07 08 09 10 11", email: "lucas.bernard@zmail.fr", ville: "Orleans"},
+  { prenom: "John", nom: "Doe", telephone: "02 00 00 00 00",age: 28,email: "john.doe@zmail.fr",ville: "Traverse"},
+  { prenom: "Claire",nom: "Martin",telephone: "06 01 02 03 04",age: 35,email: "claire.martin@zmail.fr" ,ville: "Orleans"},
+  { prenom: "Lucas", nom: "Bernard", telephone: "07 08 09 10 11",age: 41, email: "lucas.bernard@zmail.fr", ville: "Orleans"},
 ];
 const villeRecherchee = "Orleans";
 
@@ -374,6 +374,13 @@ function aide() {
 ║   • afficherContactsCarnet()
 ║   • afficherDetailsContactCarnet(i)
 ║   • compterContactsParVille(ville)
+║
+║   📇 CARNET DE CONTACTS — FONCTIONS AVANCÉES
+║   • rechercherContact(contacts, nom)
+║   • filtrerParVille(contacts, ville)
+║   • trierParAge(contacts, ordre)
+║   • afficherAnnuaire(contacts)
+║   • statistiquesContacts(contacts)
 ║
 ╚══════════════════════════════════════════╝
 `);
@@ -677,6 +684,76 @@ const compterContactsParVille = (ville) => {
   return compteur;
 };
 
+// Recherche un contact par nom (insensible à la casse) avec .find()
+const rechercherContact = (tableau, nom) => {
+  let trouve = tableau.find((n) => n.nom.toLowerCase() === nom.toLowerCase());
+  if (trouve === undefined) {
+    trouve = "Contact non trouvé";
+  }
+  return trouve;
+};
+
+// Filtre les contacts d'une ville donnée (insensible à la casse) avec .filter()
+const filtrerParVille = (contacts, ville) =>
+  contacts.filter((f) => f.ville.toLowerCase() === ville.toLowerCase());
+
+// Trie les contacts par âge ("croissant" ou "decroissant") sans muter l'original
+const trierParAge = (contacts, ordre) =>
+  [...contacts].sort((a, b) => {
+    if (ordre === "croissant") {
+      return a.age - b.age;
+    } else if (ordre === "decroissant") {
+      return b.age - a.age;
+    }
+  });
+
+// Affiche un annuaire formaté trié par nom sans modifier l'original
+const afficherAnnuaire = (contacts) =>
+  [...contacts]
+    .sort((a, b) => a.nom.localeCompare(b.nom))
+    .map(
+      (formater) =>
+        `${formater.nom.toUpperCase()} ${formater.prenom} — ${formater.ville} (${formater.age} ans)`,
+    );
+
+// Affiche les statistiques d'un carnet de contacts
+function statistiquesContacts(contacts) {
+  // Nombre total
+  const totalNbre = contacts.length;
+
+  // Age moyen
+  let totalAge = 0;
+  for (const element of contacts) {
+    totalAge = element.age + totalAge;
+  }
+
+  // liste ville
+  const tableauVille = contacts.map((v) => v.ville);
+
+  // Ville la plus representee
+  const totaux = {};
+  tableauVille.forEach((v) => {
+    if (totaux[v] === undefined) {
+      totaux[v] = 1;
+    } else totaux[v] += 1;
+  });
+
+  let meilleurVille = "";
+  let meilleurScore = 0;
+
+  for (let cle in totaux) {
+    if (meilleurScore < totaux[cle]) {
+      meilleurScore = totaux[cle];
+      meilleurVille = cle;
+    }
+  }
+
+  console.log(
+    `Total : ${totalNbre} | Moyenne : ${(totalAge / totalNbre).toFixed(2)} | Villes : ${Object.keys(totaux).join(", ")} | Top ville : ${meilleurVille} (${meilleurScore})`,
+  );
+}
+
+
 // ============================================
 // MENU INTERACTIF
 // ============================================
@@ -736,6 +813,11 @@ function lancerMenu() {
     console.log("44.Affiche tous les contacts du carnet");
     console.log("45.Affiche les détails d'un contact du carnet (index 0)");
     console.log("46.Compte les contacts d'une ville donnée");
+    console.log("47.Recherche un contact par nom");
+    console.log("48.Filtre les contacts d'une ville");
+    console.log("49.Trie les contacts par âge");
+    console.log("50.Affiche l'annuaire trié par nom");
+    console.log("51.Affiche les statistiques des contacts");
     console.log("0. Quitter");
     console.log("============================");
 
@@ -1002,6 +1084,31 @@ function lancerMenu() {
       case 46:
         // Compte les contacts dans une ville donnée
         console.log(compterContactsParVille(villeRecherchee));
+        break;
+
+      case 47:
+        // Recherche un contact par nom
+        console.log(rechercherContact(carnetsContacts, "martin"));
+        break;
+
+      case 48:
+        // Filtre les contacts d'une ville
+        console.log(filtrerParVille(carnetsContacts, villeRecherchee));
+        break;
+
+      case 49:
+        // Trie les contacts par âge
+        console.log(trierParAge(carnetsContacts, ordre));
+        break;
+
+      case 50:
+        // Affiche l'annuaire trié par nom
+        console.log(afficherAnnuaire(carnetsContacts));
+        break;
+
+      case 51:
+        // Affiche les statistiques des contacts
+        statistiquesContacts(carnetsContacts);
         break;
 
 
